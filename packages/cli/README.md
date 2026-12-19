@@ -4,9 +4,16 @@ Command-line tool for validating, scaffolding, and linting Safestop governance a
 
 ## Install
 
+Not published to npm yet. From the repo root:
+
 ```bash
-npm install @safestop/cli
+git clone https://github.com/AaronVick/Safestop.git
+cd Safestop
+npm ci
+npm run build
 ```
+
+Then run via the workspace binary, e.g. `npx safestop validate …`, or `npm link` from `packages/cli`.
 
 ## Commands
 

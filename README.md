@@ -27,14 +27,21 @@ These aren't documents. They're **JSON schemas** validated at CI/CD time and enf
 
 ## Quick start
 
-### 1. Install
+Packages are not published to npm or PyPI yet. Build from source:
+
+### 1. Clone and build
 
 ```bash
-npm install @safestop/core
-# or CLI
-npm install @safestop/cli
-# or Python
-pip install safestop-langchain
+git clone https://github.com/AaronVick/Safestop.git
+cd Safestop
+npm ci
+npm run build
+```
+
+For the Python LangChain integration:
+
+```bash
+pip install -e packages/langchain-python
 ```
 
 ### 2. Define your workflow governance
@@ -86,7 +93,7 @@ const agent = withSafestop(invoiceAgent, {
 
 - **Pre-deployment validation** – blocks merges if governance is incomplete
 - **Runtime enforcement** – authority boundaries checked automatically
-- **Contestation API** – `/contests/{decision_id}` endpoints generated
+- **Contest path** – required schema for who can appeal, how, and with what SLA (HTTP contest endpoints are not generated yet)
 - **Audit receipts** – every decision logged in plain language + structured JSON
 - **Kill switches** – human stop authority built in
 - **Progressive formalization** – start simple, add structure as you scale
@@ -120,10 +127,6 @@ safestop/
 │   ├── invoice-approval/
 │   ├── content-moderation/
 │   └── deployment-agent/
-├── docs/
-│   ├── schema-reference.md
-│   ├── integration-guides/
-│   └── compliance-mapping/
 └── schema in packages/core/schema/v1.2.json
 ```
 
@@ -234,15 +237,15 @@ Safestop artifacts map to:
 - ISO/IEC 42001 (AI management systems)
 - SOC 2 (change management, access controls)
 
-See [docs/compliance-mapping](docs/compliance-mapping/) for details.
-
 ---
 
 ## Docs
 
-- [Design & schema](docs/design.md)
-- [Schema reference](docs/schema-reference.md)
-- [Integration guides](docs/integration-guides/) (OpenClaw, LangChain JS, LangChain Python)
+- [Schema (v1.2)](packages/core/schema/v1.2.json)
+- [Core package](packages/core/README.md) – validator and types
+- [CLI](packages/cli/README.md) – `safestop validate`, `init`, `check`
+- Integrations: [OpenClaw](packages/openclaw/README.md), [LangChain JS](packages/langchain-js/README.md), [LangChain Python](packages/langchain-python/README.md)
+- [Examples](examples/)
 
 ---
 
