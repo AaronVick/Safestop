@@ -4,9 +4,16 @@ LangChain integration for Safestop: validation tool and enforcement wrapper for 
 
 ## Install
 
+Not published to npm yet. From the repo root:
+
 ```bash
-npm install @safestop/langchain @langchain/core
+git clone https://github.com/AaronVick/Safestop.git
+cd Safestop
+npm ci
+npm run build
 ```
+
+Peer dependency: `@langchain/core`. Import `@safestop/langchain` from this workspace (or `npm link` / path dependency from your app).
 
 ## Usage
 

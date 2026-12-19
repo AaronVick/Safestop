@@ -4,8 +4,12 @@ LangChain (Python) integration for Safestop: validate governance artifacts and w
 
 ## Install
 
+Not published to PyPI yet. From the repo root:
+
 ```bash
-pip install safestop-langchain
+git clone https://github.com/AaronVick/Safestop.git
+cd Safestop
+pip install -e packages/langchain-python
 ```
 
 ## Usage

@@ -4,9 +4,16 @@ Schema, validator, and TypeScript types for Safestop governance artifacts (v1.2)
 
 ## Install
 
+Not published to npm yet. From the repo root:
+
 ```bash
-npm install @safestop/core
+git clone https://github.com/AaronVick/Safestop.git
+cd Safestop
+npm ci
+npm run build
 ```
+
+Then import `@safestop/core` from this workspace (or `npm link` / path dependency from your app).
 
 ## Usage
 
